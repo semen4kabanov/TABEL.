@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Журнал посещаемости и табели питания — ТЭСИС-26</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-row">
+      <strong>Группа:</strong>
+      <select id="groupSelect" onchange="switchGroup(this.value)">
+        <option value="ТЭСИС-26">ТЭСИС-26 (09.02.12)</option>
+        <option value="ОИБ-26">ОИБ-26 (10.02.05)</option>
+        <option value="ИС-24">ИС-24 (09.02.07)</option>
+        <option value="ОИБ-24">ОИБ-24 (10.02.05)</option>
+      </select>
+      <strong>Месяц:</strong>
+      <select id="monthSelect" onchange="switchMonth(this.value)">
+        <option value="сентябрь">Сентябрь</option>
+        <option value="октябрь">Октябрь</option>
+        <option value="ноябрь">Ноябрь</option>
+        <option value="декабрь">Декабрь</option>
+      </select>
+      <button onclick="openPasteModal()" style="background:#ffffcc;">Вставить из Google Таблицы (Ctrl+V)</button>
+      <button onclick="resetToSample()">Сбросить на образец</button>
+    </div>
+    <div class="toolbar-row">
+      <button id="tab-edit" class="active" onclick="switchTab('edit')">1. Редактор и Справки</button>
+      <button id="tab-journal" onclick="switchTab('journal')">2. Сводный журнал</button>
+      <button id="tab-comp" onclick="switchTab('comp')">3. Табель СПО (13 руб.)</button>
+      <button id="tab-svo" onclick="switchTab('svo')">4. Табель СПО СВО</button>
+      <span style="margin-left:auto;"></span>
+      <button onclick="window.print()">Печать / PDF</button>
+    </div>
+  </div>
+  <div id="pasteModal" class="modal no-print">
+    <div class="modal-content">
+      <strong>Вставьте скопированные строки из Google Таблицы:</strong><br>
+      <textarea id="pasteArea" style="width:100%; height:220px; font-family:monospace;"></textarea><br><br>
+      <button onclick="processPastedText()">Загрузить данные</button>
+      <button onclick="closePasteModal()">Отмена</button>
+    </div>
+  </div>
+  <div id="app-content" class="sheet-container"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
